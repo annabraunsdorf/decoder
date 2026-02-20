@@ -25,7 +25,6 @@
   // --- Session state ---
   var currentScreen = 'title';
   var mapping = null;        // digit→symbol mapping (generated once per session)
-  var buttonOrders = {};     // keyed by pairCount — shuffled symbol orders
   var roundData = [];        // collected per-round results
   var activeRound = null;    // current round state
 
@@ -72,9 +71,6 @@
   // --- Session initialization ---
   function initSession() {
     mapping = Symbols.generateMapping();
-    buttonOrders[4] = Symbols.generateButtonOrder(4, mapping);
-    buttonOrders[6] = Symbols.generateButtonOrder(6, mapping);
-    buttonOrders[9] = Symbols.generateButtonOrder(9, mapping);
     roundData = [];
   }
 
@@ -97,19 +93,35 @@
   function renderButtons(containerId, pairCount) {
     var container = $(containerId);
     if (!container) return;
-    container.innerHTML = '';
-    var order = buttonOrders[pairCount];
 
-    for (var i = 0; i < pairCount; i++) {
-      var btn = document.createElement('button');
-      btn.className = 'symbol-btn';
-      btn.innerHTML = Symbols.renderSymbol(order[i], 28);
-      btn.dataset.symbolIndex = String(order[i]);
-      container.appendChild(btn);
+    // Clone container to remove any stale event listeners
+    var newContainer = container.cloneNode(false);
+    container.parentNode.replaceChild(newContainer, container);
+
+    // Build the button set directly from the mapping for this pair count
+    // This guarantees every digit 1..pairCount has its symbol as a button
+    var symbolSet = [];
+    for (var d = 0; d < pairCount; d++) {
+      symbolSet.push(mapping[d]);
+    }
+    // Shuffle the symbol set for button order
+    for (var i = symbolSet.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = symbolSet[i];
+      symbolSet[i] = symbolSet[j];
+      symbolSet[j] = temp;
     }
 
-    // Single delegated handler on the container
-    container.addEventListener('pointerdown', function (e) {
+    for (var k = 0; k < symbolSet.length; k++) {
+      var btn = document.createElement('button');
+      btn.className = 'symbol-btn';
+      btn.innerHTML = Symbols.renderSymbol(symbolSet[k], 28);
+      btn.dataset.symbolIndex = String(symbolSet[k]);
+      newContainer.appendChild(btn);
+    }
+
+    // Single delegated handler
+    newContainer.addEventListener('pointerdown', function (e) {
       e.preventDefault();
       var target = e.target.closest('.symbol-btn');
       if (!target) return;
@@ -470,7 +482,6 @@
     roundData = [];
     activeRound = null;
     mapping = null;
-    buttonOrders = {};
     screenIndex = 0;
     $('results-container').innerHTML = '';
     showScreen('title');
