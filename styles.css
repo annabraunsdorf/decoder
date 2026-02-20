@@ -290,7 +290,6 @@ html, body {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   overflow: hidden;
 }
 
@@ -298,7 +297,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 20px 2px;
+  padding: 8px 20px 0;
   flex-shrink: 0;
 }
 
@@ -317,7 +316,7 @@ html, body {
 
 /* Symbol Key Area */
 .key-area {
-  padding: 4px 12px;
+  padding: 4px 12px 0;
   flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
@@ -387,15 +386,16 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 0;
+  padding: 6px 0;
   flex-shrink: 0;
 }
 
 .current-digit {
-  font-size: 52px;
+  font-size: 48px;
   font-weight: 800;
   color: var(--text);
   letter-spacing: -2px;
+  line-height: 1;
 }
 
 /* Progress indicator */
@@ -420,7 +420,7 @@ html, body {
 
 /* Symbol Button Area */
 .button-area {
-  padding: 4px 16px 16px;
+  padding: 2px 16px 12px;
   flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
