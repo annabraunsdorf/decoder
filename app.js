@@ -7,7 +7,7 @@
 
   // --- Screen flow ---
   var SCREENS = [
-    'title', 'processingSpeed', 'workingMemory', 'howItWorks',
+    'title', 'measures', 'processingSpeed', 'workingMemory', 'howItWorks',
     'practice', 'practiceComplete',
     'round1', 'roundComplete', 'interstitial2',
     'round2', 'roundComplete2', 'interstitial3',
@@ -25,8 +25,7 @@
   // --- Session state ---
   var currentScreen = 'title';
   var mapping = null;        // digit→symbol mapping (generated once per session)
-  var buttonOrder6 = null;   // shuffled symbol order for 6 buttons
-  var buttonOrder9 = null;   // shuffled symbol order for 9 buttons
+  var buttonOrders = {};     // keyed by pairCount — shuffled symbol orders
   var roundData = [];        // collected per-round results
   var activeRound = null;    // current round state
 
@@ -73,8 +72,9 @@
   // --- Session initialization ---
   function initSession() {
     mapping = Symbols.generateMapping();
-    buttonOrder6 = Symbols.generateButtonOrder(6, mapping);
-    buttonOrder9 = Symbols.generateButtonOrder(9, mapping);
+    buttonOrders[4] = Symbols.generateButtonOrder(4, mapping);
+    buttonOrders[6] = Symbols.generateButtonOrder(6, mapping);
+    buttonOrders[9] = Symbols.generateButtonOrder(9, mapping);
     roundData = [];
   }
 
@@ -98,19 +98,19 @@
     var container = $(containerId);
     if (!container) return;
     container.innerHTML = '';
-    var order = pairCount <= 6 ? buttonOrder6 : buttonOrder9;
+    var order = buttonOrders[pairCount];
 
     for (var i = 0; i < pairCount; i++) {
       var btn = document.createElement('button');
       btn.className = 'symbol-btn';
       btn.innerHTML = Symbols.renderSymbol(order[i], 28);
       btn.dataset.symbolIndex = order[i];
-      (function (symbolIdx) {
-        btn.addEventListener('pointerdown', function (e) {
+      (function (symbolIdx, btnEl) {
+        btnEl.addEventListener('pointerdown', function (e) {
           e.preventDefault();
-          handleSymbolTap(symbolIdx, btn);
+          handleSymbolTap(symbolIdx, btnEl);
         });
-      })(order[i]);
+      })(order[i], btn);
       container.appendChild(btn);
     }
   }
@@ -467,6 +467,7 @@
     roundData = [];
     activeRound = null;
     mapping = null;
+    buttonOrders = {};
     screenIndex = 0;
     $('results-container').innerHTML = '';
     showScreen('title');
