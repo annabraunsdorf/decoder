@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Decoder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Screen 1: Title -->
+    <div class="screen" id="screen-title">
+      <div class="screen-content center-content">
+        <div class="title-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="14" width="20" height="20" rx="4" stroke="#4ADE80" stroke-width="2"/>
+            <text x="18" y="28" text-anchor="middle" fill="#4ADE80" font-size="14" font-weight="700">3</text>
+            <polygon points="44,16 52,30 36,30" stroke="#4ADE80" stroke-width="2" fill="none"/>
+            <line x1="26" y1="24" x2="34" y2="24" stroke="#4ADE80" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <rect x="20" y="38" width="24" height="18" rx="4" stroke="#4ADE80" stroke-width="1.5" opacity="0.4"/>
+            <text x="32" y="50" text-anchor="middle" fill="#4ADE80" font-size="9" opacity="0.4">? = ▲</text>
+          </svg>
+        </div>
+        <h1 class="title-heading">Decoder</h1>
+        <p class="subtitle">Match symbols to numbers as fast as you can.</p>
+        <p class="duration-note">~4 minutes</p>
+        <button class="btn btn-primary" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <!-- Screen 2: Processing Speed -->
+    <div class="screen hidden" id="screen-processingSpeed">
+      <div class="screen-content center-content">
+        <h2 class="heading">Processing Speed</h2>
+        <p class="body-text left-align">Processing speed is how quickly your brain takes in new information, makes a decision, and responds. It underpins almost every other cognitive ability &mdash; when it slows, everything downstream is affected.</p>
+        <div class="stat-callout">
+          <p class="stat-text">The DSST &mdash; the test this is based on &mdash; is the single most widely used measure of processing speed in aging research. In a national study of over 3,000 adults, average scores declined steadily with each decade after 60.</p>
+          <p class="stat-source">NHANES 2011&ndash;2014; Wechsler Adult Intelligence Scale</p>
+        </div>
+        <p class="body-text left-align">In everyday life, processing speed is what lets you keep up in a fast conversation, react to something unexpected while driving, or quickly scan a menu and make a decision.</p>
+        <button class="btn btn-primary" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Working Memory -->
+    <div class="screen hidden" id="screen-workingMemory">
+      <div class="screen-content center-content">
+        <h2 class="heading">Working Memory</h2>
+        <p class="body-text left-align">Working memory is your ability to hold information in mind while using it &mdash; like keeping a phone number in your head while you dial it, or remembering the beginning of a sentence by the time you reach the end.</p>
+        <div class="stat-callout">
+          <p class="stat-text">Research shows that as people repeat the DSST, they begin to memorize symbol-digit pairings without being told to &mdash; a process called incidental learning. How much you absorb without trying is a validated marker of memory function.</p>
+          <p class="stat-source">Joy, Kaplan &amp; Fein, 2003; WAIS-III Incidental Learning protocol</p>
+        </div>
+        <p class="body-text left-align">This test measures working memory alongside speed &mdash; including whether your brain is quietly learning patterns in the background.</p>
+        <button class="btn btn-primary" data-action="next">Next</button>
+      </div>
+    </div>
+
+    <!-- Screen 4: How It Works -->
+    <div class="screen hidden" id="screen-howItWorks">
+      <div class="screen-content center-content">
+        <h2 class="heading">Test instructions</h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-bullet"></span>
+            <span class="step-text">A number will appear on screen with a key showing symbol-number pairs</span>
+          </div>
+          <div class="step-item">
+            <span class="step-bullet"></span>
+            <span class="step-text">Tap the matching symbol as fast as you can</span>
+          </div>
+          <div class="step-item">
+            <span class="step-bullet"></span>
+            <span class="step-text">Wrong taps count as errors but you'll need to find the right one to continue</span>
+          </div>
+          <div class="step-item">
+            <span class="step-bullet"></span>
+            <span class="step-text">There are 3 rounds &mdash; each one changes the challenge</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" data-action="next">Try a practice round</button>
+      </div>
+    </div>
+
+    <!-- Practice Round -->
+    <div class="screen hidden" id="screen-practice">
+      <div class="game-area">
+        <div class="game-hud">
+          <span class="hud-label">Practice</span>
+          <span class="hud-timer" id="timer-practice"></span>
+        </div>
+        <div class="key-area" id="practice-key"></div>
+        <div class="digit-area" id="practice-digit"></div>
+        <div class="button-area" id="practice-buttons"></div>
+      </div>
+    </div>
+
+    <!-- Practice Complete -->
+    <div class="screen hidden" id="screen-practiceComplete">
+      <div class="screen-content center-content">
+        <div class="check-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="#4ADE80" stroke-width="2"/>
+            <path d="M15 24L21 30L33 18" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="heading">Nice. You've got it.</h2>
+        <p class="body-text">Each round will introduce a new challenge. You'll see instructions before each one.</p>
+        <button class="btn btn-primary" data-action="next">Start round 1</button>
+      </div>
+    </div>
+
+    <!-- Round 1 -->
+    <div class="screen hidden" id="screen-round1">
+      <div class="game-area">
+        <div class="game-hud">
+          <span class="hud-label">Round 1 of 3</span>
+          <span class="hud-timer" id="timer-round1"></span>
+        </div>
+        <div class="key-area" id="round1-key"></div>
+        <div class="digit-area" id="round1-digit"></div>
+        <div class="progress-area" id="round1-progress"></div>
+        <div class="button-area" id="round1-buttons"></div>
+      </div>
+    </div>
+
+    <!-- Round Complete (brief pause) -->
+    <div class="screen hidden" id="screen-roundComplete">
+      <div class="screen-content center-content">
+        <h2 class="heading round-complete-text">Round complete</h2>
+      </div>
+    </div>
+
+    <!-- Interstitial 2 -->
+    <div class="screen hidden" id="screen-interstitial2">
+      <div class="screen-content center-content">
+        <span class="round-badge">Round 1 complete</span>
+        <h2 class="heading">Round 2 of 3</h2>
+        <p class="interstitial-subheader">More pairs to track</p>
+        <p class="body-text">The key now has 9 symbol-number pairs instead of 6. Same goal: match as fast as you can.</p>
+        <button class="btn btn-primary" data-action="next">Got it</button>
+      </div>
+    </div>
+
+    <!-- Round 2 -->
+    <div class="screen hidden" id="screen-round2">
+      <div class="game-area">
+        <div class="game-hud">
+          <span class="hud-label">Round 2 of 3</span>
+          <span class="hud-timer" id="timer-round2"></span>
+        </div>
+        <div class="key-area" id="round2-key"></div>
+        <div class="digit-area" id="round2-digit"></div>
+        <div class="progress-area" id="round2-progress"></div>
+        <div class="button-area" id="round2-buttons"></div>
+      </div>
+    </div>
+
+    <!-- Interstitial 3 -->
+    <div class="screen hidden" id="screen-interstitial3">
+      <div class="screen-content center-content">
+        <span class="round-badge">Round 2 complete</span>
+        <h2 class="heading">Round 3 of 3</h2>
+        <p class="interstitial-subheader">The key is hidden</p>
+        <p class="body-text">You've seen these pairings twice now. This time the key starts hidden. Tap "Show Key" if you need a reminder &mdash; but try to go from memory.</p>
+        <button class="btn btn-primary" data-action="next">Got it</button>
+      </div>
+    </div>
+
+    <!-- Round 3 -->
+    <div class="screen hidden" id="screen-round3">
+      <div class="game-area">
+        <div class="game-hud">
+          <span class="hud-label">Round 3 of 3</span>
+          <span class="hud-timer" id="timer-round3"></span>
+        </div>
+        <div class="key-area key-hidden" id="round3-key">
+          <button class="peek-btn" id="peek-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Show Key
+          </button>
+        </div>
+        <div class="key-area key-revealed" id="round3-key-revealed" style="display:none"></div>
+        <div class="digit-area" id="round3-digit"></div>
+        <div class="progress-area" id="round3-progress"></div>
+        <div class="button-area" id="round3-buttons"></div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="screen hidden" id="screen-results">
+      <div class="screen-content results-content">
+        <h2 class="heading">Your Results</h2>
+        <div id="results-container"></div>
+        <button class="btn btn-primary" data-action="reset">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="symbols.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
