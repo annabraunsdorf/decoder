@@ -94,7 +94,7 @@
   }
 
   // --- Button rendering ---
-  function renderButtons(containerId, pairCount, roundKey) {
+  function renderButtons(containerId, pairCount) {
     var container = $(containerId);
     if (!container) return;
     container.innerHTML = '';
@@ -104,15 +104,18 @@
       var btn = document.createElement('button');
       btn.className = 'symbol-btn';
       btn.innerHTML = Symbols.renderSymbol(order[i], 28);
-      btn.dataset.symbolIndex = order[i];
-      (function (symbolIdx, btnEl) {
-        btnEl.addEventListener('pointerdown', function (e) {
-          e.preventDefault();
-          handleSymbolTap(symbolIdx, btnEl);
-        });
-      })(order[i], btn);
+      btn.dataset.symbolIndex = String(order[i]);
       container.appendChild(btn);
     }
+
+    // Single delegated handler on the container
+    container.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      var target = e.target.closest('.symbol-btn');
+      if (!target) return;
+      var symbolIdx = parseInt(target.dataset.symbolIndex, 10);
+      handleSymbolTap(symbolIdx, target);
+    });
   }
 
   // --- Digit display ---
@@ -173,7 +176,7 @@
     }
 
     // Render buttons
-    renderButtons(roundKey + '-buttons', config.pairCount, roundKey);
+    renderButtons(roundKey + '-buttons', config.pairCount);
 
     // Show first digit
     showDigit(roundKey + '-digit', sequence[0]);

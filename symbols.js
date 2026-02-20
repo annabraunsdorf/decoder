@@ -79,14 +79,20 @@ var Symbols = (function () {
   /**
    * Generate a shuffled button order for symbol buttons.
    * This order is DIFFERENT from the key order and stays fixed across trials/rounds.
-   * count: number of symbols to include (6 for R1, 9 for R2/R3)
+   * count: number of digits (4 for practice, 6 for R1, 9 for R2/R3)
    * mapping: the digit→symbol mapping array
    * Returns array of symbol indices in button display order.
+   *
+   * IMPORTANT: The returned array contains exactly the symbols for digits 1..count,
+   * guaranteeing every possible correct answer has a corresponding button.
    */
   function generateButtonOrder(count, mapping) {
-    // Take the first `count` symbols from the mapping and shuffle them differently
-    var symbols = mapping.slice(0, count);
-    // Shuffle until the order is different from the mapping order
+    // Collect the exact symbol indices for digits 1 through count
+    var symbols = [];
+    for (var d = 0; d < count; d++) {
+      symbols.push(mapping[d]);
+    }
+    // Fisher-Yates shuffle, retry if identical to key order
     var shuffled;
     var attempts = 0;
     do {

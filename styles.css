@@ -297,7 +297,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
+  padding: 10px 20px 4px;
   flex-shrink: 0;
 }
 
@@ -316,13 +316,12 @@ html, body {
 
 /* Symbol Key Area */
 .key-area {
-  padding: 6px 12px;
+  padding: 4px 12px;
   flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
-  min-height: 56px;
+  gap: 3px;
 }
 
 .key-pair {
@@ -388,21 +387,18 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 80px;
-  max-height: 140px;
 }
 
 .current-digit {
-  font-size: 64px;
+  font-size: 56px;
   font-weight: 800;
   color: var(--text);
   letter-spacing: -2px;
-  transition: opacity 100ms ease;
 }
 
 /* Progress indicator */
 .progress-area {
-  padding: 0 20px 8px;
+  padding: 0 20px 4px;
   flex-shrink: 0;
 }
 
@@ -422,7 +418,7 @@ html, body {
 
 /* Symbol Button Area */
 .button-area {
-  padding: 8px 16px 24px;
+  padding: 8px 16px 20px;
   flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
